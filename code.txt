@@ -1,0 +1,87 @@
+int enA = 3;
+int in1 = 2;
+int in2 = 4;
+
+int enB = 6;
+int in3 = 5;
+int in4 = 7;
+
+// IR sensor pin
+int irSensor = 8; // IR sensor connected to digital pin 8
+
+void setup() {
+  // Motor pins setup
+  pinMode(enA, OUTPUT);
+  pinMode(in1, OUTPUT);
+  pinMode(in2, OUTPUT);
+  pinMode(enB, OUTPUT);
+  pinMode(in3, OUTPUT);
+  pinMode(in4, OUTPUT);
+
+  // IR sensor setup
+  pinMode(irSensor, INPUT);
+
+  Serial.begin(9600); // For debugging (optional)
+}
+
+void loop() {
+  // Read IR sensor value
+  int irValue = digitalRead(irSensor);
+  Serial.println(irValue); // Debugging (check the sensor's response)
+
+  if (irValue == HIGH) {
+    // No obstacle detected, proceed with movement
+    moveForward();
+  } else {
+    // Obstacle detected, stop and change direction
+    stopMotors();
+    delay(500);
+    moveBackward();
+    delay(1000);
+    turnRight();
+    delay(1000);
+  }
+}
+
+// Function to move forward
+void moveForward() {
+  digitalWrite(in1, HIGH);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, HIGH);
+  analogWrite(enA, 255);
+  analogWrite(enB, 255);
+}
+
+// Function to move backward
+void moveBackward() {
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, HIGH);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
+  analogWrite(enA, 255);
+  analogWrite(enB, 255);
+}
+
+// Function to turn right
+void turnRight() {
+  digitalWrite(in1, HIGH);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
+  analogWrite(enA, 255);
+  analogWrite(enB, 255);
+}
+
+// Function to stop motors
+void stopMotors() {
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, LOW);
+  analogWrite(enA, 0);
+  analogWrite(enB, 0);
+}
+
+
+
